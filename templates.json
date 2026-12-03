@@ -4,7 +4,7 @@
     {
       "id": 1,
       "type": 3,
-      "title": "AI - Trainer",
+      "title": "AI - Trainer v1.x (outdated)",
       "name": "ai-trainer",
       "description": "UI and backend for the AI Trainer services",
       "repository": {
@@ -28,6 +28,46 @@
           "name": "VERSION",
           "label": "The version to install",
           "default": "v1.0.0"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": 3,
+      "title": "AI - Trainer v2.x",
+      "name": "ai-trainer-v2x",
+      "description": "UI and backend for the AI Trainer services",
+      "repository": {
+        "url": "https://github.com/goepelelectronic/portainer-templates",
+        "stackfile": "ai-trainer-compose_v2_0.yml"
+      },
+      "platform": "linux",
+      "categories": ["AI - Trainer", "AI", "Inspection systems"],
+      "env": [
+        {
+          "name": "PATH_TO_IMAGES",
+          "label": "Path to the images on the host",
+          "default": "/mnt/d/ai_trainer/images"
+        },
+        {
+          "name": "PATH_TO_MODELS",
+          "label": "Path to the models on the host",
+          "default": "/mnt/d/ai_trainer/models"
+        },
+        {
+          "name": "VERSION",
+          "label": "The version to install",
+          "default": "v2.0.2"
+        },
+        {
+          "name": "UI_PORT",
+          "label": "Used Port for the UI",
+          "default": "5000"
+        },
+        {
+          "name": "NETWORK",
+          "label": "Name of the used internal network",
+          "default": "trainer-net"
         }
       ]
     }

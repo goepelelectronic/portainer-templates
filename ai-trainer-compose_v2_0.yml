@@ -1,0 +1,17 @@
+services:
+
+  ui:
+    image: docker.goepel.com/aiadvisor/aitrainer-ui:${VERSION}
+    container_name: ui
+    volumes:
+      - ${PATH_TO_IMAGES}:/storage/images
+      - ${PATH_TO_MODELS}:/storage/models
+    networks:
+      - trainer-net
+    ports:
+      - "${UI_PORT}:5000"
+
+networks:
+  trainer-net:
+    name: ${NETWORK}
+    driver: bridge
